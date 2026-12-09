@@ -24,8 +24,8 @@ Dự đoán cần ghi trước khi đo. Nhóm không có bản dự đoán đư�
 | Biến thể | TTFT trung vị | `prompt_n` trung vị | `cache_n` trung vị |
 |---|---:|---:|---:|
 | A, reuse 0 | 28 ms | 42 | 2.990 |
-| B, reuse 0 | 1.357 ms | 3.018 | 14 |
-| B, reuse 256 | 1.241 ms | 3.018 | 14 |
+| B, reuse 0 | 1.357 s | 3.018 | 14 |
+| B, reuse 256 | 1.241 s | 3.018 | 14 |
 
 Đặt khối cố định ở đầu cho phép tái sử dụng gần 3.000 token. Giờ thay đổi ở đầu B làm server tính lại gần toàn bộ prompt; B/reuse 0 có TTFT trung vị lớn hơn A khoảng 48 lần. `--cache-reuse 256` không khôi phục prefix cache trong trường hợp này: `cache_n` vẫn chỉ 14, `prompt_n` vẫn 3.018. Chênh lệch TTFT giữa hai lần B có thể do nhiễu đo, không phải do số token cache tăng.
 
